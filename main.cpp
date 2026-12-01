@@ -2,7 +2,7 @@
 #include <iostream>
 using namespace std;
 
-// Base Class
+
 class Passenger {
 protected:
     string name;
@@ -28,8 +28,6 @@ public:
         cout << "\nFinal Fare: " << fare() << endl;
     }
 };
-
-// Student Class
 class Student : public Passenger {
 public:
     Student(string n, int a, float d) : Passenger(n, a, d) {}
@@ -39,7 +37,6 @@ public:
     }
 };
 
-// Senior Citizen Class
 class Senior : public Passenger {
 public:
     Senior(string n, int a, float d) : Passenger(n, a, d) {}
@@ -49,7 +46,6 @@ public:
     }
 };
 
-// Premium Senior - Multilevel Inheritance
 class PremiumSenior : public Senior {
 public:
     PremiumSenior(string n, int a, float d) : Senior(n, a, d) {}
@@ -59,7 +55,7 @@ public:
     }
 };
 
-// Divyang Class
+
 class Divyang : public Passenger {
 public:
     Divyang(string n, int a, float d) : Passenger(n, a, d) {}
