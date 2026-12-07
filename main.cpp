@@ -1,3 +1,4 @@
+
 #include<iostream>
 #include<iomanip>
 #include<cstring>
@@ -86,15 +87,116 @@ const char* category() override{
 }
 };
 class Bus{
+Pessenger* p[100];
+int count;
+public:
+Bus(){
+count = 0;
+}
+void addPassenger(Passenger* passenger){
+  if(count<100)
+    p[count++] = passenger;
+}
 
+void showTickets(){
+  double revenue = 0, concession = 0;
 
+cout<<"\n=============== BUS TICKET =============\n";
+for(int i = 0; i< count; i++){
+double base = p[i]->getBaseFare();
+double finalFare = p[i]->fare();
+double discount = base - finalFare;
+cout<<fixed<<setprecision(2);
+cout<<"\n Passenger: "<<p[i]->getName();
+cout<<"\n Age: "<<p[i]->getAge();
+cout<<"\n Distance: "<<p[i]->getDistance()<<"KM";
+cout<<"\n Category: "<<p[i]->category();
+cout<<"\n Base Fare: rs. "<<base;
+cout<<"\n Concession: Rs."<<discount;
+cout<<"\n Final Fare: Rs. "<<finalFare;
 
+cout<<"-----------------------------------------------"\n;
+revenue += finalFare;
+concession += discount;
+}
 
+cout<<"\n =========== TRIP SUMMARY ================="\n;
+cout<<"Total Passengers: "<<count<<endl;
+cout<<"Total Revenue: Rs."<<revenue<<endl;
+cout<<"Total Concession: Rs."<<concession<<endl;
+}
 
+~Bus(){
+for(int i = 0; i<count; i++)
+  deletep[i];
+}
+};
 
+int main(){
+  Bus bus;
+int n, choice;
+double distance;
+char name[50];
 
+cout<<"===============================================\n";
+cout<<"       INTERCITY BUS FARE CALCULATION          \n";
 
+cout<<"Enter number of passengers: ";
+cin>>n;
 
+if(n<1 || n>100){
+  cout<<"Invalid passenger count";
+return 0;
+}
 
+for(int i = 0; i<n; i++){
+cout<<"\n Enter Passenger"<<i+1<<"Details\n";
 
+cout<<"Name: ";
+cin>>ws;
+cin.getline(name, 50);
 
+cout<<"Age:";
+cin>>age;
+
+cout<<"Distance(KM): ";
+cin>>distance;
+
+cout<<"\n1. Student";
+cout<<"\n2. Senior Citizen";
+cout<<"\n3. Divyang";
+cout<<"\n4. Premium Senior";
+
+cout<<"\n Enter Category: ";
+cin>>choice;
+
+Passenger* temp = nullptr;
+
+switch(choice){
+case 1:
+temp = newStudent(name, age, distance);
+break;
+
+case 2:
+temp = newSeniorCitizen(name, age, distance);
+break;
+
+case 3:
+temp = newDivyang(name, age, distance);
+break;
+
+case 4:
+temp = newPremiumSenior(name, age, distance);
+break;
+
+default:
+cout<<"Invalid Category!\n";
+i--;
+continue;
+}
+bus.addPassenger(temp);
+}
+bus.showTickets();
+return 0;
+}
+  
